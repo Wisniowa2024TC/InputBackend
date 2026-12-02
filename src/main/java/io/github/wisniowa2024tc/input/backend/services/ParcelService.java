@@ -43,8 +43,8 @@ public class ParcelService {
 		return accessCodeRepo.save(accessCode);
 	}
 
-	// Outer is empty -> Machine not found
-	// Inner is empty -> Parcel not found / parcel not found in machine
+	/// Outer is empty -> Machine not found
+	/// Inner is empty -> Parcel not found / parcel not found in machine
 	public Optional<Optional<ParcelLocker>> checkCode(String code, Optional<UUID> forMachine) {
         Optional<ParcelLocker> locker = accessCodeRepo.getByCode(code).map(AccessCode::getLocker);
 		if (locker.isPresent() && forMachine.isPresent()) {

@@ -46,10 +46,11 @@ public class ParcelController {
 	public ResponseEntity<CodeCheckMessage> checkCode(
 		@RequestParam String code, @RequestParam Optional<UUID> parcelMachine
 	) {
-		Optional<ParcelLocker> locker = parcelService.checkCode(code, parcelMachine);
-		return ResponseEntity.of(locker.map(parcelLocker -> new CodeCheckMessage(
-			parcelLocker.getInternalCode(), parcelLocker.getMachine().getUuid()
-		)));
+		Optional<Optional<ParcelLocker>> locker = parcelService.checkCode(code, parcelMachine);
+		if (locker.isEmpty()) return ResponseEntity.badRequest().build();
+		if (locker.get().isEmpty()) return ResponseEntity.notFound().build();
+		ParcelLocker parcelLocker = locker.get().get();
+		return ResponseEntity.ok(new CodeCheckMessage(parcelLocker.getInternalCode(), parcelLocker.getMachine().getUuid()));
 	}
 
 	@GetMapping(path = "lockerContents")
