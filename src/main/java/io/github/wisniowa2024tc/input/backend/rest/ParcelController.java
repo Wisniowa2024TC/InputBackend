@@ -31,7 +31,8 @@ public class ParcelController {
 			Optional.ofNullable(parcel.getName()),
 			Optional.ofNullable(parcel.getDesc()),
 			Optional.ofNullable(parcel.getType()),
-			parcel.getLocationID()
+			parcel.getLocationID(),
+			parcel.getFromID(), parcel.getToID()
 		);
 		return ResponseEntity.ok(savedParcel);
 	}

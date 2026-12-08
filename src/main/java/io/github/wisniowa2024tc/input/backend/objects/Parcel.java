@@ -16,6 +16,10 @@ public class Parcel extends Identified {
     @Nonnull @NonNull private Type type; // Co to za typ paczki
     @ManyToOne @JoinColumn(name = "location_uuid")
     @Nonnull @NonNull private ParcelLocation location; // Gdzie jest paczka
+    @ManyToOne @JoinColumn(name = "sent_by")
+    @Nonnull @NonNull private User sentBy; // Kto nadał paczkę
+    @ManyToOne @JoinColumn(name = "sent_to")
+    @Nonnull @NonNull private User sentTo; // Kto odbierze paczkę
 
 
     public enum Type {

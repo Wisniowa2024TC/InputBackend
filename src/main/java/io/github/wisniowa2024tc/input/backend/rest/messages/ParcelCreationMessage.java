@@ -17,4 +17,6 @@ public class ParcelCreationMessage {
     @Nullable String desc;
     @Nullable Parcel.Type type;
     @Nonnull UUID locationID;
+    @Nonnull UUID fromID;
+    @Nonnull UUID toID;
 }

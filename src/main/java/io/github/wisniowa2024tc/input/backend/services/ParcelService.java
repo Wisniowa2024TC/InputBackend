@@ -2,12 +2,10 @@ package io.github.wisniowa2024tc.input.backend.services;
 
 import io.github.wisniowa2024tc.input.backend.objects.AccessCode;
 import io.github.wisniowa2024tc.input.backend.objects.Parcel;
-import io.github.wisniowa2024tc.input.backend.objects.ParcelLocation;
+import io.github.wisniowa2024tc.input.backend.objects.User;
 import io.github.wisniowa2024tc.input.backend.objects.location.ParcelLocker;
 import io.github.wisniowa2024tc.input.backend.objects.location.ParcelMachine;
 import io.github.wisniowa2024tc.input.backend.repositories.*;
-import jakarta.annotation.Nonnull;
-import jakarta.annotation.Nullable;
 import lombok.val;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -25,15 +23,22 @@ public class ParcelService {
 	@Autowired private ParcelMachineRepo parcelMachineRepo;
 	@Autowired private ParcelLockerRepo parcelLockerRepo;
 	@Autowired private ParcelLocationRepo parcelLocationRepo;
+	@Autowired private UserRepo userRepo;
 
 	private final SecureRandom random = new SecureRandom();
 	
-	public Parcel createParcel(Optional<String> name, Optional<String> desc, Optional<Parcel.Type> type, UUID locationID) {
+	public Parcel createParcel(
+		Optional<String> name, Optional<String> desc,
+		Optional<Parcel.Type> type, UUID locationID,
+		UUID from, UUID to
+	) {
 		return parcelRepo.save(new Parcel(
 			name.orElse(null),
 			desc.orElse(null),
 			type.orElse(Parcel.Type.MACHINE_PICKUP),
-			parcelLocationRepo.getReferenceById(locationID)
+			parcelLocationRepo.getReferenceById(locationID),
+			userRepo.getReferenceById(from),
+			userRepo.getReferenceById(to)
 		));
 	}
 
