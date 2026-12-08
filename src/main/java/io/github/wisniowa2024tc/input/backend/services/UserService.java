@@ -18,12 +18,23 @@ public class UserService {
 
     public User createUser(User user) { return userRepo.save(user); }
 
-    public Optional<LoginToken> login(UUID uuid) {
-        Optional<User> user = userRepo.getUserByUuid(uuid);
-        return user.map(value -> loginTokenRepo.save(new LoginToken(value)));
+    public Optional<LoginToken> login(String username, String password) {
+        Optional<User> user = userRepo.getUserByUsername(username);
+        if (user.isEmpty()) return Optional.empty();
+        if (!password.equals(user.get().getPassword())) return Optional.empty();
+        return Optional.of(loginTokenRepo.save(new LoginToken(user.get())));
     }
 
     public void testSetup() {
         val user = userRepo.save(new User("uczen1", "qazwsx"));
+    }
+
+    public Optional<UUID> logout(UUID token) {
+        Optional<LoginToken> ref = loginTokenRepo.getLoginTokenByUuid(token);
+        return ref.map(loginToken -> {
+            UUID user = loginToken.getUser().getUuid();
+            loginTokenRepo.removeLoginTokenBy(token);
+            return user;
+        });
     }
 }
