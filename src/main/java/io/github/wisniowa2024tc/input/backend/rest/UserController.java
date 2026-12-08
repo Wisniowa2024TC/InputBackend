@@ -2,6 +2,8 @@ package io.github.wisniowa2024tc.input.backend.rest;
 
 import io.github.wisniowa2024tc.input.backend.objects.LoginToken;
 import io.github.wisniowa2024tc.input.backend.objects.User;
+import io.github.wisniowa2024tc.input.backend.rest.messages.LoginMessage;
+import io.github.wisniowa2024tc.input.backend.rest.messages.RegisterMessage;
 import io.github.wisniowa2024tc.input.backend.services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -15,15 +17,27 @@ import java.util.UUID;
 public class UserController {
     @Autowired private UserService userService;
 
-    @PostMapping(path = "createUser")
-    public ResponseEntity<User> createUser(@RequestBody User user) {
-        User savedUser = userService.createUser(user);
-        return ResponseEntity.ok(savedUser);
+    @PostMapping(path = "register")
+    public ResponseEntity<UUID> register(@RequestBody RegisterMessage user) {
+        User savedUser = userService.createUser(new User(
+                user.getUsername(), user.getPassword()
+        ));
+        // Automatically login the user
+        return login(new LoginMessage(savedUser.getUsername(), savedUser.getPassword()));
     }
 
     @PostMapping(path = "login")
-    public ResponseEntity<UUID> login(@RequestBody UUID uuid) {
-        Optional<LoginToken> token = userService.login(uuid);
+    public ResponseEntity<UUID> login(@RequestBody LoginMessage loginMessage) {
+        Optional<LoginToken> token = userService.login(
+            loginMessage.getUsername(), loginMessage.getPassword()
+        );
         return token.map(loginToken -> ResponseEntity.ok(loginToken.getUuid())).orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    @PostMapping(path = "logout")
+    public ResponseEntity<UUID> logout(@RequestBody UUID token) {
+        return userService.logout(token)
+                .map(ResponseEntity::ok) // Token removed, return the user it belonged to
+                .orElseGet(() -> ResponseEntity.notFound().build()); // Token not found
     }
 }
