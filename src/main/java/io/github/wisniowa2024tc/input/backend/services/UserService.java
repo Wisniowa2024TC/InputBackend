@@ -48,4 +48,11 @@ public class UserService {
         User user = token.get().getUser();
         return Optional.of(parcelRepo.getAllBySentTo(user));
     }
+
+    public Optional<ArrayList<Parcel>> getParcelsSentBy(UUID tokenID) {
+        Optional<LoginToken> token = loginTokenRepo.getLoginTokenByUuid(tokenID);
+        if (token.isEmpty()) return Optional.empty();
+        User user = token.get().getUser();
+        return Optional.of(parcelRepo.getAllBySentBy(user));
+    }
 }
