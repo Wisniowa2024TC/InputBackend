@@ -51,37 +51,28 @@ public class UserService {
     }
 
     public Optional<ArrayList<Parcel>> getParcelsSentTo(UUID tokenID) {
-        loginTokenRepo.getLoginTokenByUuid(tokenID).flatMap(
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).flatMap(
                 token -> clientRepo.getClientByUser(token.getUser()).map(
-                client -> parcelRepo.getAllBySentTo(client)));
-
-        Optional<LoginToken> token = loginTokenRepo.getLoginTokenByUuid(tokenID);
-        if (token.isEmpty()) return Optional.empty();
-        User user = token.get().getUser();
-        Optional<Client> client = clientRepo.getClientByUser(user);
-        return client.map(value -> parcelRepo.getAllBySentTo(value));
+                client -> parcelRepo.getAllBySentTo(client)
+            ));
     }
 
     public Optional<ArrayList<Parcel>> getParcelsSentBy(UUID tokenID) {
-        Optional<LoginToken> token = loginTokenRepo.getLoginTokenByUuid(tokenID);
-        if (token.isEmpty()) return Optional.empty();
-        User user = token.get().getUser();
-        return Optional.of(parcelRepo.getAllBySentBy(user));
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).flatMap(
+                token -> shopOwnerRepo.getShopOwnerByUser(token.getUser()).map(
+                shopOwner -> parcelRepo.getAllBySentBy(shopOwner)
+            ));
     }
 
-    public boolean changeFullName(UUID token, String fullName) {
-        Optional<LoginToken> optional = loginTokenRepo.getLoginTokenByUuid(token);
-        if (optional.isEmpty()) return false;
-        User user = optional.get().getUser();
-        user.setFullName(fullName);
-        return true;
+    public boolean changeFullName(UUID tokenID, String fullName) {
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).map(
+                token -> { token.getUser().setFullName(fullName); return true; }
+        ).orElse(false);
     }
 
-    public boolean changePhone(UUID token, String phone) {
-        Optional<LoginToken> optional = loginTokenRepo.getLoginTokenByUuid(token);
-        if (optional.isEmpty()) return false;
-        User user = optional.get().getUser();
-        user.setPhone(phone);
-        return true;
+    public boolean changePhone(UUID tokenID, String phone) {
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).map(
+                token -> { token.getUser().setPhone(phone); return true; }
+        ).orElse(false);
     }
 }
