@@ -2,7 +2,6 @@ package io.github.wisniowa2024tc.input.backend.services;
 
 import io.github.wisniowa2024tc.input.backend.objects.AccessCode;
 import io.github.wisniowa2024tc.input.backend.objects.Parcel;
-import io.github.wisniowa2024tc.input.backend.objects.User;
 import io.github.wisniowa2024tc.input.backend.objects.location.ParcelLocker;
 import io.github.wisniowa2024tc.input.backend.objects.location.ParcelMachine;
 import io.github.wisniowa2024tc.input.backend.repositories.*;
@@ -24,6 +23,9 @@ public class ParcelService {
 	@Autowired private ParcelLockerRepo parcelLockerRepo;
 	@Autowired private ParcelLocationRepo parcelLocationRepo;
 	@Autowired private UserRepo userRepo;
+	@Autowired private ClientRepo clientRepo;
+	@Autowired private ShopOwnerRepo shopOwnerRepo;
+	@Autowired private CourierRepo courierRepo;
 
 	private final SecureRandom random = new SecureRandom();
 	
@@ -37,8 +39,8 @@ public class ParcelService {
 			desc.orElse(null),
 			type.orElse(Parcel.Type.MACHINE_PICKUP),
 			parcelLocationRepo.getReferenceById(locationID),
-			userRepo.getReferenceById(from),
-			userRepo.getReferenceById(to)
+			shopOwnerRepo.getReferenceById(from),
+			clientRepo.getReferenceById(to)
 		));
 	}
 

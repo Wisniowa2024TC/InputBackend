@@ -15,5 +15,4 @@ public class UserInfoMessage {
     @NonNull @Nonnull private String username;
     @Nullable private String fullName;
     @Nullable private String phone;
-    @Nullable private UUID defaultSendingLocation;
 }

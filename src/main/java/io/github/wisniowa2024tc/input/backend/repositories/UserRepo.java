@@ -1,6 +1,6 @@
 package io.github.wisniowa2024tc.input.backend.repositories;
 
-import io.github.wisniowa2024tc.input.backend.objects.User;
+import io.github.wisniowa2024tc.input.backend.objects.user.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
