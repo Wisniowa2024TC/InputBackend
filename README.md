@@ -8,6 +8,7 @@
     CREATE USER 'inputbackend'@'localhost' IDENTIFIED BY 'qazwsx';
     GRANT ALL PRIVILEGES ON `inputbackend`.* TO 'inputbackend'@'localhost';
     FLUSH PRIVILEGES;
+   
     ```
 2. Uruchomienie spring:
     ```shell
