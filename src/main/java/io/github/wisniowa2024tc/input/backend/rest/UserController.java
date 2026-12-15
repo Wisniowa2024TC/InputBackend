@@ -20,7 +20,6 @@ import java.util.UUID;
 @RequestMapping("/api/v1/user")
 public class UserController {
     public static final String TOKEN_NOT_FOUND = "Token not found";
-    public static final String LOCATION_NOT_FOUND = "Location not found";
     @Autowired private UserService userService;
 
     @PostMapping(path = "auth/register")
@@ -49,11 +48,18 @@ public class UserController {
 
     @GetMapping("get/info")
     public ResponseEntity<UserInfoMessage> getUserInfo(@RequestParam UUID token) {
-        return userService.getUserFromToken(token).map(user -> ResponseEntity.ok(
-            new UserInfoMessage(user.getUsername(), user.getFullName(), user.getPhone())
-        )).orElseGet(() -> ResponseEntity.of(
+        return userService.getUserFromToken(token).map(
+            user -> ResponseEntity.ok(new UserInfoMessage(
+                    user.getUsername(), user.getFullName(), user.getPhone()
+            ))
+        ).orElseGet(() -> ResponseEntity.of(
                 ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, TOKEN_NOT_FOUND)
         ).build());
+    }
+
+    @GetMapping("get/capabilities")
+    public ResponseEntity<UserCapabilitiesMessage> getUserCapabilities(@RequestParam UUID token) {
+
     }
 
     @GetMapping(path = "get/parcels_sent_by")

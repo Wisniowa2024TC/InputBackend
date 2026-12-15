@@ -50,6 +50,24 @@ public class UserService {
         return loginTokenRepo.getLoginTokenByUuid(tokenID).map(LoginToken::getUser);
     }
 
+    public boolean isClient(UUID tokenID) {
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).map(
+            token -> clientRepo.getClientByUser(token.getUser())
+        ).isPresent();
+    }
+
+    public boolean isCourier(UUID tokenID) {
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).map(
+            token -> courierRepo.getCourierByUser(token.getUser())
+        ).isPresent();
+    }
+
+    public boolean isShopOwner(UUID tokenID) {
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).map(
+            token -> shopOwnerRepo.getShopOwnerByUser(token.getUser())
+        ).isPresent();
+    }
+
     public Optional<ArrayList<Parcel>> getParcelsSentTo(UUID tokenID) {
         return loginTokenRepo.getLoginTokenByUuid(tokenID).flatMap(
                 token -> clientRepo.getClientByUser(token.getUser()).map(
