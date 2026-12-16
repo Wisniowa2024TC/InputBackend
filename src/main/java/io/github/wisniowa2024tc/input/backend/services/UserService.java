@@ -24,24 +24,24 @@ public class UserService {
 			String username, String password,
 			Optional<String> fullName, Optional<String> phone) {
 		return utilsService.userRepo.save(new User(
-				username, password, fullName.orElse(null), phone.orElse(null)
+			username, password, fullName.orElse(null), phone.orElse(null)
 		)).getUuid();
 	}
 
 	public Optional<UUID> login(String username, String password) {
 		return utilsService.userRepo.getUserByUsername(username).flatMap(
 				user -> !user.getPassword().equals(password) ? Optional.empty() :
-						Optional.of(utilsService.loginTokenRepo.save(new LoginToken(user)))
+				Optional.of(utilsService.loginTokenRepo.save(new LoginToken(user)))
 		).map(LoginToken::getUuid);
 	}
 
 	public Optional<UUID> logout(UUID tokenID) {
 		return utilsService.loginTokenRepo.getLoginTokenByUuid(tokenID).map(
-				token -> {
-					UUID user = token.getUser().getUuid();
-					utilsService.loginTokenRepo.removeLoginTokenBy(tokenID);
-					return user;
-				}
+			token -> {
+				UUID user = token.getUser().getUuid();
+				utilsService.loginTokenRepo.removeLoginTokenBy(tokenID);
+				return user;
+			}
 		);
 	}
 
