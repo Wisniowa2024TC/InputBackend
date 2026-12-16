@@ -16,6 +16,7 @@ public class ShopOwner extends Identified {
     @NonNull @Nonnull private User user;
 
     /// Domyślna lokalizacja odbioru paczki przez kuriera
+    @Setter
     @ManyToOne @JoinColumn(name = "default_sending_location_uuid")
     @Nullable private IntermediateLocation defaultIntermediateLocation;
 }
