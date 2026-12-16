@@ -27,6 +27,6 @@ public class Parcel extends Identified {
     public enum Type {
         MACHINE_PICKUP, // Paczka do odbioru z paczkomatu
         MACHINE_DELIVERY, // Paczka do dostarczenia za pośrednictwem paczkomatu
-        DIRECT_DELIVERY; // Dostawa bez paczkomatu
+        DIRECT_DELIVERY // Dostawa bez paczkomatu
     }
 }
