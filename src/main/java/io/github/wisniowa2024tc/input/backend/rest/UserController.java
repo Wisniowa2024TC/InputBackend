@@ -20,7 +20,8 @@ import java.util.UUID;
 @RequestMapping("/api/v1/user")
 public class UserController {
 	public static final String TOKEN_NOT_FOUND = "Token not found";
-	public static final ProblemDetail TOKEN_NOT_FOUND_ERROR = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, TOKEN_NOT_FOUND);
+	public static final ProblemDetail TOKEN_NOT_FOUND_ERROR =
+			ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, TOKEN_NOT_FOUND);
 	@Autowired private UserService userService;
 
 	@PostMapping(path = "auth/register")
@@ -53,21 +54,17 @@ public class UserController {
 				user -> ResponseEntity.ok(new UserInfoMessage(
 						user.getUsername(), user.getFullName(), user.getPhone()
 				))
-		).orElseGet(() -> ResponseEntity.of(
-				TOKEN_NOT_FOUND_ERROR
-		).build());
+		).orElseGet(() -> ResponseEntity.of(TOKEN_NOT_FOUND_ERROR).build());
 	}
 
 	@GetMapping("get/capabilities")
 	public ResponseEntity<UserCapabilitiesMessage> getUserCapabilities(@RequestParam UUID token) {
-		return userService.tokenValid(token) ?
-				ResponseEntity.ok(new UserCapabilitiesMessage(
-						userService.isClient(token),
-						userService.isCourier(token),
-						userService.isShopOwner(token)
-				)) : ResponseEntity.of(
-				TOKEN_NOT_FOUND_ERROR
-		).build();
+		return !userService.tokenValid(token) ? ResponseEntity.of(TOKEN_NOT_FOUND_ERROR).build() :
+			ResponseEntity.ok(new UserCapabilitiesMessage(
+				userService.isClient(token),
+				userService.isCourier(token),
+				userService.isShopOwner(token)
+			));
 	}
 
 	@GetMapping(path = "get/parcels_sent_by")
@@ -88,17 +85,13 @@ public class UserController {
 	public ResponseEntity<String> changeFullName(@RequestBody ChangeFullNameMessage message) {
 		if (userService.changeFullName(message.getToken(), message.getFullName()))
 			return ResponseEntity.ok("Full name changed");
-		return ResponseEntity.of(
-				ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, TOKEN_NOT_FOUND)
-		).build();
+		return ResponseEntity.of(TOKEN_NOT_FOUND_ERROR).build();
 	}
 
 	@PostMapping(path = "change/phone")
 	public ResponseEntity<String> changePhone(@RequestBody ChangePhoneMessage message) {
 		if (userService.changePhone(message.getToken(), message.getPhone()))
 			return ResponseEntity.ok("Phone changed");
-		return ResponseEntity.of(
-				ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, TOKEN_NOT_FOUND)
-		).build();
+		return ResponseEntity.of(TOKEN_NOT_FOUND_ERROR).build();
 	}
 }
