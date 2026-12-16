@@ -50,6 +50,10 @@ public class UserService {
         return loginTokenRepo.getLoginTokenByUuid(tokenID).map(LoginToken::getUser);
     }
 
+    public boolean tokenValid(UUID tokenID) {
+        return loginTokenRepo.getLoginTokenByUuid(tokenID).isPresent();
+    }
+
     public boolean isClient(UUID tokenID) {
         return loginTokenRepo.getLoginTokenByUuid(tokenID).map(
             token -> clientRepo.getClientByUser(token.getUser())
