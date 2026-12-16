@@ -21,6 +21,9 @@ public class UtilsService {
 	@Autowired public ClientRepo clientRepo;
 	@Autowired public ShopOwnerRepo shopOwnerRepo;
 	@Autowired public CourierRepo courierRepo;
+	@Autowired public ParcelLocationRepo parcelLocationRepo;
+	@Autowired public ParcelLockerRepo parcelLockerRepo;
+	@Autowired public AccessCodeRepo accessCodeRepo;
 
 	public boolean tokenValid(UUID tokenID) {
 		return loginTokenRepo.getLoginTokenByUuid(tokenID).isPresent();
@@ -46,5 +49,19 @@ public class UtilsService {
 		return userFromToken(tokenID).flatMap(
 				user -> shopOwnerRepo.getShopOwnerByUser(user)
 		);
+	}
+
+	public Optional<User> userFromUUID(UUID uuid) { return userRepo.getUserByUuid(uuid); }
+
+	public Optional<Client> clientFromUserID(UUID userID) {
+		return userFromUUID(userID).flatMap(user -> clientRepo.getClientByUser(user));
+	}
+
+	public Optional<Courier> courierFromUserID(UUID userID) {
+		return userFromUUID(userID).flatMap(user -> courierRepo.getCourierByUser(user));
+	}
+
+	public Optional<ShopOwner> shopOwnerFromUserID(UUID userID) {
+		return userFromUUID(userID).flatMap(user -> shopOwnerRepo.getShopOwnerByUser(user));
 	}
 }
