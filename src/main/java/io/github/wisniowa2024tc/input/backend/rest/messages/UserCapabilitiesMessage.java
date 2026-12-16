@@ -9,5 +9,5 @@ import lombok.Setter;
 public class UserCapabilitiesMessage {
     private boolean client;
     private boolean courier;
-    private boolean shopOwner;
+    private boolean seller;
 }
