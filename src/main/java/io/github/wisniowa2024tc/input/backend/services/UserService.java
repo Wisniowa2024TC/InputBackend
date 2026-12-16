@@ -21,8 +21,9 @@ public class UserService {
 //    public User createUser(User user) { return userRepo.save(user); }
 
 	public UUID register(
-			String username, String password,
-			Optional<String> fullName, Optional<String> phone) {
+		String username, String password,
+		Optional<String> fullName, Optional<String> phone
+	) {
 		return utilsService.userRepo.save(new User(
 			username, password, fullName.orElse(null), phone.orElse(null)
 		)).getUuid();
@@ -30,8 +31,8 @@ public class UserService {
 
 	public Optional<UUID> login(String username, String password) {
 		return utilsService.userRepo.getUserByUsername(username).flatMap(
-				user -> !user.getPassword().equals(password) ? Optional.empty() :
-				Optional.of(utilsService.loginTokenRepo.save(new LoginToken(user)))
+			user -> !user.getPassword().equals(password) ? Optional.empty() :
+			Optional.of(utilsService.loginTokenRepo.save(new LoginToken(user)))
 		).map(LoginToken::getUuid);
 	}
 
