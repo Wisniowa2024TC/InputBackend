@@ -51,9 +51,9 @@ public class UserController {
 	@GetMapping("get/info")
 	public ResponseEntity<UserInfoMessage> getUserInfo(@RequestParam UUID token) {
 		return userService.getUserFromToken(token).map(
-				user -> ResponseEntity.ok(new UserInfoMessage(
-						user.getUsername(), user.getFullName(), user.getPhone()
-				))
+			user -> ResponseEntity.ok(new UserInfoMessage(
+				user.getUsername(), user.getFullName(), user.getPhone()
+			))
 		).orElseGet(() -> ResponseEntity.of(TOKEN_NOT_FOUND_ERROR).build());
 	}
 
